@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151A18">
+  <meta name="description" content="Baixe o Silenz para Android pelo convite de um amigo.">
+  <title>Convite Silenz</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; background: #151A18; color: #E5EAE7; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 440px); padding: 30px 24px; border: 1px solid #35413D; border-radius: 24px; background: #202724; text-align: center; }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { color: #BBC6C0; line-height: 1.5; }
+    #code { margin: 20px 0; color: #70C8B9; font-size: 24px; font-weight: 700; letter-spacing: 3px; }
+    a { display: block; margin-top: 12px; padding: 14px 18px; border-radius: 14px; background: #70C8B9; color: #102A27; font-weight: 700; text-decoration: none; }
+    a.secondary { background: #303B37; color: #E5EAE7; }
+    .small { font-size: 13px; }
+    #error { color: #FFB4AB; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Você foi convidado para o Silenz</h1>
+    <p>Baixe o app para Android. Depois de instalar, volte a esta página e ative o convite para registrar a indicação.</p>
+    <div id="code"></div>
+    <a id="download" href="https://github.com/lleollima/silenz-releases/releases/latest/download/silenz-latest.apk">Baixar Silenz para Android</a>
+    <a id="activate" class="secondary" href="#">Já instalei · ativar convite</a>
+    <p id="error" hidden>Este link de convite não é válido.</p>
+    <p class="small">Cada nova instalação confirmada dá 1 dia VIP ao convidador, até o limite de 10 convites.</p>
+  </main>
+  <script>
+    const code = new URLSearchParams(location.search).get("code")?.trim().toUpperCase() ?? "";
+    if (!/^S[A-F0-9]{11}$/.test(code)) {
+      document.querySelector("#code").hidden = true;
+      document.querySelector("#download").hidden = true;
+      document.querySelector("#activate").hidden = true;
+      document.querySelector("#error").hidden = false;
+    } else {
+      document.querySelector("#code").textContent = code;
+      document.querySelector("#activate").href = `silenz://invite?code=${encodeURIComponent(code)}`;
+    }
+  </script>
+</body>
+</html>
